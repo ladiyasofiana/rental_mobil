@@ -1,13 +1,18 @@
 <?php
 require_once __DIR__ . '/app/db.php';
+require_once __DIR__ . '/app/session.php';
 
 ini_set('session.use_strict_mode', '1');
+$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
 session_set_cookie_params([
     'httponly' => true,
-    'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+    'secure' => $isHttps,
     'samesite' => 'Lax',
 ]);
-session_start();
+if (!session_set_save_handler(new FleetPassDatabaseSessionHandler(), true) || !session_start()) {
+    throw new RuntimeException('Sesi pengguna tidak dapat dimulai.');
+}
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');

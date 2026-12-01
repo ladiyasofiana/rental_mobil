@@ -4,6 +4,14 @@ CREATE DATABASE IF NOT EXISTS fleetpass_enterprise
 
 USE fleetpass_enterprise;
 
+CREATE TABLE fleetpass_sessions (
+  session_id VARCHAR(128) NOT NULL,
+  payload MEDIUMBLOB NOT NULL,
+  last_activity INT UNSIGNED NOT NULL,
+  PRIMARY KEY (session_id),
+  KEY idx_fleetpass_sessions_last_activity (last_activity)
+) ENGINE=InnoDB;
+
 CREATE TABLE branches (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   name VARCHAR(120) NOT NULL,

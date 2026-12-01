@@ -1,0 +1,6 @@
+.git
+.env
+.env.*
+database.sql
+README.md
+seed.php
